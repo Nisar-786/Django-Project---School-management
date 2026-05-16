@@ -1,0 +1,173 @@
+<head>
+    <title>Add Timetable</title>
+</head>
+<style>
+    body{
+        font-family:Arial;
+        background-image:linear-gradient(to right,rgb(16,2,75),rgb(32,0,25));
+    }
+    .back_btn{
+        color:white;
+        font-weight:bold;
+        font-size:18px;
+    }
+    .back_btn:hover{
+        color:rgb(80, 239, 245);
+    }
+    h2{
+        color:white;
+    }
+    .container{
+        display:flex;
+        justify-content:space-between;
+        align-items:flex-start;
+        gap:50px;
+        padding:30px;
+    }
+    .left-box{
+        width:40%;
+    }
+    .right-box{
+        width:60%;
+    }
+    input, select{
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        width:300px;
+        height:40px;
+        padding:10px;
+        border-radius:20px;
+        margin-bottom:15px;
+    }
+    .submit{
+        width:150px;
+        height:40px;
+        border:none;
+        border-radius:20px;
+        background-color:blue;
+        color:white;
+        cursor:pointer;
+        margin:10px 0 0 70px;
+    }
+    .submit:hover{
+        background-color:white;
+        color:blue;
+    }
+    table{
+        width:80%;
+        border-collapse:collapse;
+        color:white;
+    }
+    table, th, td{
+        border:1px solid white;
+        padding:10px;
+        text-align:center;
+    }
+    a{
+        text-decoration:none;
+    }
+    .edit{
+        border: none;
+        width:100px;
+        height:30px;
+        background-color: rgb(255, 94, 0);
+        color:white;
+        border-radius: 20px;
+        cursor: pointer;
+    }
+    .edit:hover{
+        background-color: white;
+        color: rgb(255, 94, 0);
+        border:1px solid rgb(255, 94, 0);
+    }
+    .delete{
+        border: none;
+        width:100px;
+        height:30px;
+        background-color: rgb(255, 0, 0);
+        color:white;
+        border-radius: 20px;
+        cursor: pointer;
+        margin-left:20px;
+    }
+    .delete:hover{
+        background-color: white;
+        color: rgb(255, 0, 0);
+        border:1px solid rgb(255, 0, 0);
+    }
+    label{
+        color:white;
+    }
+    p label{
+        display:block;
+        margin-bottom:10px;
+    }
+</style>
+<body>
+<a class="back_btn" href="{% url 'dashboard' %}">Back to Dashboard</a>
+<div class="container">
+    <div class="left-box">
+        <h2>
+            {% if form.instance.id %}
+                ✏️ Edit Timetable
+            {% else %}
+                📅 Add Timetable
+            {% endif %}
+        </h2>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button class="submit" type="submit">
+                {% if form.instance.id %}
+                    Update
+                {% else %}
+                    Add
+                {% endif %}
+            </button>
+        </form>
+
+    </div>
+
+    <div class="right-box">
+
+        <h2>📚 Added Timetables</h2>
+
+        {% if data %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Day</th>
+                    <th>Subject</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for t in data %}
+                <tr>
+                    <td>{{ t.date }}</td>
+                    <td>{{ t.day }}</td>
+                    <td>{{ t.subject }}</td>
+                <td>
+                    <a href="{% url 'update_timetable' t.id %}"><button class="edit">Edit</button></a>
+                    <a href="{% url 'delete_timetable' t.id %}"><button class="delete">Delete</button></a>
+                </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+            <p style="color:white;">No timetable added yet.</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>

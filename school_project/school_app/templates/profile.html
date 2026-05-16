@@ -1,0 +1,111 @@
+<head>
+    <title>👤 Profile</title>
+</head>
+<style>
+    body{
+        margin:0;
+        padding:0;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        background-image:linear-gradient(to right,rgb(16,2,75),rgb(32,0,25));
+        font-family:Arial;
+    }
+    .profile-box{
+        width:400px;
+        background-color:rgb(54, 209, 144);
+        padding:30px;
+        border-radius:30px;
+        text-align:center;
+    }
+    .profile-img{
+        width:120px;
+        height:120px;
+        border-radius:50%;
+        object-fit:cover;
+        margin-bottom:20px;
+        border:4px solid white;
+    }
+    h2{
+        color:white;
+        margin-bottom:20px;
+    }
+    button{
+        background-color:rgb(25, 0, 255);
+        border:none;
+        border-radius:20px;
+        color:white;
+        margin-top:10px;
+        width:150px;
+        height:40px;
+        cursor:pointer;
+        font-size:16px;
+    }
+    button:hover{
+        background-color:white;
+        color:rgb(25, 0, 255);
+    }
+    .back_btn{
+        position:absolute;
+        top:20px;
+        left:20px;
+        text-decoration:none;
+        color:white;
+        font-weight:bold;
+        font-size:18px;
+    }
+    .back_btn:hover{
+        color:rgb(80, 239, 245);
+    }
+    form p{
+        margin-bottom:15px;
+    }
+</style>
+
+<body>
+
+<a class="back_btn" href="{% url 'dashboard' %}">
+    Back to Dashboard
+</a>
+
+<div class="profile-box">
+
+    <img
+        src="{{ request.user.profile_photo.url }}"
+        class="profile-img"
+    >
+
+    <h2>
+        Welcome, {{ request.user.email|cut:"@gmail.com"|title }}  👋
+    </h2>
+
+    {% if show_form %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <p style="font-size:14px; color:rgb(44, 44, 44);">
+            Leave password empty if you don't want to change it.
+        </p>
+
+        <button type="submit">
+            Save Changes
+        </button>
+    </form>
+
+    {% else %}
+
+    <a href="?edit=true">
+        <button>
+            Update Profile
+        </button>
+    </a>
+
+    {% endif %}
+
+</div>
+
+</body>

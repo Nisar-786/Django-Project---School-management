@@ -1,0 +1,60 @@
+<head>
+    <title>📅 Timetable</title>
+</head>
+<style>
+    body{
+        background-image:linear-gradient(to right,rgb(16,2,75),rgb(32,0,25));
+        font-family:Arial;
+        color:white; 
+    }
+    .back_btn{
+        font-weight:bold;
+        font-size:18px;
+        color:white;
+    }
+    .back_btn:hover{
+        color:rgb(80, 239, 245);
+    }
+    a{
+        text-decoration:none;
+    }
+    h2{
+        margin-top:40px;
+    }
+    table{
+        width:50%;
+        border-collapse:collapse;
+        margin:20px;
+    }
+    table, th, td{
+        border:1px solid white;
+        padding:10px;
+        text-align:center;
+    }
+</style>
+<body>
+    <a href="{% url 'dashboard' %}" class="back_btn">Back to Dashboard</a>
+    <h2>📅 Timetable</h2>
+
+    {% if request.user.role == 'teacher' %}
+        <a href="{% url 'add_timetable' %}"> Add Timetable</a>
+    {% endif %}
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Day</th>
+                <th>Subject</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in data %}
+                <tr>
+                    <td>{{ t.date }}</td>
+                    <td>{{ t.day }}</td>
+                    <td>{{ t.subject }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>

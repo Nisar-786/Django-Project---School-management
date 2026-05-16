@@ -1,0 +1,154 @@
+<style>
+    body{
+        background-image:linear-gradient(to right,rgb(16,2,75),rgb(32,0,25));
+        position:relative;
+        font-family:Arial;
+        color:white;
+    }
+    h2{
+        padding:20px;
+    }
+    .container{
+        display:flex;
+        justify-content:space-between;
+        align-items:flex-start;
+        gap:50px;
+    }
+    .left{
+        width:40%;
+    }
+    .right{
+        width:60%;
+    }
+    table{
+        margin-top:30px;
+        width:80%;
+        border-collapse:collapse;
+        color:white;
+    }
+    table, th, td{
+        border:1px solid white;
+        padding:10px;
+        text-align:center;
+    }
+    a{
+        text-decoration:none;
+    }
+    .submit{
+        background-color:rgb(66, 47, 240);
+        border:none;
+        color:white;
+        width:100px;
+        height:30px;
+        border-radius:30px;
+        margin:20px 0 0 60px;
+        cursor:pointer;
+    }
+    form{
+        padding-left:20px;
+    }
+    .back_btn{
+        color:white;
+        text-decoration:none;
+        font-weight:bold;
+        font-size:18px;
+    }
+    .back_btn:hover{
+        color:rgb(80, 239, 245);
+    }
+    .edit{
+        width:100px;
+        height:30px;
+        background-color:rgb(253, 179, 42);
+        margin-right:10px;
+        border-radius:20px;
+        border:none;
+    }
+    .edit:hover{
+        background-color: white;
+        color: rgb(253, 179, 42);
+        border:1px solid rgb(253, 179, 42);
+        cursor:pointer;
+    }
+    .delete{
+        width:100px;
+        height:30px;
+        background-color:rgb(233, 32, 32);
+        border-radius:20px;
+        border:none;
+    }
+    .delete:hover{
+        background-color: white;
+        color: rgb(233, 32, 32);
+        border:1px solid rgb(233, 32, 32);
+        cursor:pointer;
+    }
+</style>
+<head>
+    <title>Attendance</title>
+</head>
+<body>
+    <a href="{% url 'dashboard' %}" class="back_btn">Back to Dashboard</a>
+    {% if request.user.role == 'teacher' %}
+<div class="container">
+    <div class="left">
+<h2>
+    {% if form.instance.id %}
+        Edit Attendance
+    {% else %}
+        Mark Attendance
+    {% endif %}
+</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button class="submit" type="submit">
+        {% if form.instance.id %}
+            Update
+        {% else %}
+            Add
+        {% endif %}
+    </button>
+</form>
+{% endif %}
+</div>
+<div class="right">
+    {% if request.user.role == 'student' %}
+        <h2>Your Attendance</h2>
+    {% endif %}
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Student</th>
+            <th>Status</th>
+            {% if request.user.role == 'teacher' %}
+            <th>Actions</th>
+            {% endif %}
+        </tr>
+        {% for record in records %}
+        <tr>
+            <td>{{ record.date }}</td>
+            <td>
+                {{ record.student.username }}
+            </td>
+            <td>
+                {% if record.present %}
+                    Present
+                {% else %}
+                    Absent
+                {% endif %}
+            </td>
+            {% if request.user.role == 'teacher' %}
+            <td>
+                <a href="{% url 'update_attendance' record.id %}"><button class="edit">Edit</button></a>
+                <a href="{% url 'delete_attendance' record.id %}"><button class="delete">Delete</button></a>
+            </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+</div> 
+</body>

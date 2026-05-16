@@ -1,0 +1,43 @@
+<head>
+    <title>📝 View Notes</title>
+</head>
+<style>
+    body{
+        font-family:Arial;
+        background-image:linear-gradient(to right,rgb(16,2,75),rgb(32,0,25));
+    }
+    a{
+        text-decoration: none;
+        font-size:18px;
+        color:white;
+        font-weight:bold;
+    }
+    a:hover{
+        color:rgb(80, 239, 245);
+    }
+    li{
+        padding:10px 0;
+        color:white;
+    }
+    h2{
+        padding-top:30px;
+        color:white;
+    }
+    ul{
+        padding:10px 0 0 80px;
+    }
+</style>
+<body>
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+    <h2>📝 View Notes</h2>
+
+    {% if notes %}
+        <ul>
+            {% for note in notes %}
+                <li><a href="{{ note.file.url }}">{{ note.title }}</a></li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No notes available.</p>
+    {% endif %}
+</body>
